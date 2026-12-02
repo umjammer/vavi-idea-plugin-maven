@@ -19,6 +19,15 @@
  * versions which have newer releases are highlighted (weak warning, quick fix: update). Inspection: `Maven > Newer dependency version available`.
    Versions of all poms are prefetched in the background when a project is opened. Cache TTL is 30 minutes.
  * a stable version is compared with stable releases only. Property references (`${...}`) and ranges are skipped.
+ * wrong versions (e.g. ones deleted on jitpack but still in its metadata, byte-buddy `*-jdk5`) are never suggested when they are
+   listed in an exclusion properties file: the bundled [`vavi-maven-exclusion.properties`](src/main/resources/META-INF/vavi-maven-exclusion.properties)
+   and your own `~/.config/vavi-idea-plugin-maven/exclusion.properties` (or the system property `vavi.idea.plugin.maven.exclusion`), merged.
+   ```properties
+   # key: groupId:artifactId (escape ':' as '\:'), artifactId may be '*' for the whole group
+   # value: comma separated version globs ('*', '?')
+   com.github.umjammer\:mp3spi = 1.19.5, 1.19.15
+   net.bytebuddy\:* = *-jdk5
+   ```
  * a dependency which brings vulnerable transitive dependencies is highlighted on its `<artifactId>` (warning, also shown in the
    "Vulnerability found in dependency" popup). Quick fix "Replace vulnerable transitive dependencies with updated versions":
    adds `<exclusions>` for them and adds their newest stable versions as direct dependencies (same scope) just after it.
@@ -33,8 +42,6 @@
 - [jb neglect 4y](https://youtrack.jetbrains.com/issue/IDEA-149572/Maven-repository-index-does-not-update)
 
 ## TODO
-
-- exclusion for jitpack
 
 ---
 

@@ -93,6 +93,37 @@ class CoreTest {
         assertTrue(urls.contains("https://jitpack.io/"));
     }
 
+    @Test
+    void testExclusion() {
+        java.util.Properties props = new java.util.Properties();
+        props.setProperty("com.github.umjammer:mp3spi", "1.19.15, 9.*");
+        props.setProperty("net.bytebuddy:*", "*-jdk5");
+        props.setProperty("no-colon", "1.0");
+        VersionExclusion e = new VersionExclusion().add(props);
+        Gav mp3spi = new Gav("com.github.umjammer", "mp3spi");
+        assertEquals(List.of("1.9.14", "1.9.5"), e.filter(mp3spi, List.of("9.0", "1.19.15", "1.9.14", "1.9.5")));
+        assertTrue(e.excludes(new Gav("net.bytebuddy", "byte-buddy"), "1.18.17-jdk5"));
+        assertFalse(e.excludes(new Gav("net.bytebuddy", "byte-buddy"), "1.18.17"));
+        assertFalse(e.excludes(new Gav("com.github.umjammer", "vavi-commons"), "1.19.15"));
+        // '.' is not a wildcard
+        assertFalse(e.excludes(mp3spi, "1x19x15"));
+    }
+
+    @Test
+    void testExclusionBundled() {
+        // bundled only, the user's own file must not affect the result
+        String key = "vavi.idea.plugin.maven.exclusion";
+        String old = System.getProperty(key);
+        System.setProperty(key, "/no/such/exclusion.properties");
+        try {
+            VersionExclusion e = VersionExclusion.load();
+            assertTrue(e.excludes(new Gav("net.bytebuddy", "byte-buddy"), "1.18.17-jdk5"));
+            assertFalse(e.excludes(new Gav("net.bytebuddy", "byte-buddy"), "1.18.17"));
+        } finally {
+            if (old == null) System.clearProperty(key); else System.setProperty(key, old);
+        }
+    }
+
     /** real network, run with -Dnet=true */
     @Test
     @EnabledIfSystemProperty(named = "net", matches = "true")

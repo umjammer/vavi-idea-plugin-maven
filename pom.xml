@@ -5,7 +5,7 @@
 
   <groupId>vavi</groupId>
   <artifactId>vavi-idea-plugin-maven</artifactId>
-  <version>0.0.4</version>
+  <version>0.0.5</version>
 
   <properties>
     <intellij.version>263.7307.200</intellij.version>
@@ -193,7 +193,7 @@
 <dependency>
   <groupId>at.yawk.lz4</groupId>
   <artifactId>lz4-java</artifactId>
-  <version>1.14.1</version>
+  <version>1.15.0</version>
   <scope>provided</scope>
 </dependency>
 <dependency>
