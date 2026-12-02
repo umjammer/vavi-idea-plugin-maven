@@ -111,11 +111,17 @@ class CoreTest {
 
     @Test
     void testExclusionBundled() {
-        VersionExclusion e = VersionExclusion.load();
-        assertTrue(e.excludes(new Gav("com.github.umjammer", "mp3spi"), "1.19.15"));
-        assertTrue(e.excludes(new Gav("com.github.umjammer", "mp3spi"), "1.19.5"));
-        assertFalse(e.excludes(new Gav("com.github.umjammer", "mp3spi"), "1.9.22"));
-        assertTrue(e.excludes(new Gav("net.bytebuddy", "byte-buddy"), "1.18.17-jdk5"));
+        // bundled only, the user's own file must not affect the result
+        String key = "vavi.idea.plugin.maven.exclusion";
+        String old = System.getProperty(key);
+        System.setProperty(key, "/no/such/exclusion.properties");
+        try {
+            VersionExclusion e = VersionExclusion.load();
+            assertTrue(e.excludes(new Gav("net.bytebuddy", "byte-buddy"), "1.18.17-jdk5"));
+            assertFalse(e.excludes(new Gav("net.bytebuddy", "byte-buddy"), "1.18.17"));
+        } finally {
+            if (old == null) System.clearProperty(key); else System.setProperty(key, old);
+        }
     }
 
     /** real network, run with -Dnet=true */
