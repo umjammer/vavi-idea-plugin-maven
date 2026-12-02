@@ -51,9 +51,10 @@ public class VersionService {
     /** artifact ids of a group id */
     private final ConcurrentHashMap<String, Entry> artifacts = new ConcurrentHashMap<>();
     private final VersionComparator comparator = new VersionComparator();
+    private final VersionExclusion exclusion;
 
     public VersionService() {
-        this(load(), Duration.ofMinutes(30), System::currentTimeMillis);
+        this(load(), Duration.ofMinutes(30), System::currentTimeMillis, VersionExclusion.load());
     }
 
     /** @return repositories registered by service loader */
@@ -64,9 +65,15 @@ public class VersionService {
     }
 
     public VersionService(List<VersionRepository> repos, Duration ttl, Supplier<Long> clock) {
+        this(repos, ttl, clock, new VersionExclusion());
+    }
+
+    /** @param exclusion versions never to be suggested, they are dropped when fetched */
+    public VersionService(List<VersionRepository> repos, Duration ttl, Supplier<Long> clock, VersionExclusion exclusion) {
         this.repos = List.copyOf(repos);
         this.ttl = ttl;
         this.clock = clock;
+        this.exclusion = exclusion;
     }
 
     /** @return versions sorted newest first. blocking, call it from a background thread. */
@@ -113,7 +120,7 @@ public class VersionService {
             }
         }
         if (all.isEmpty() && error != null) throw error;
-        List<String> r = new ArrayList<>(all);
+        List<String> r = new ArrayList<>(exclusion.filter(gav, List.copyOf(all)));
         r.sort(comparator.reversed());
         return List.copyOf(r);
     }
