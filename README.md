@@ -18,7 +18,10 @@
    Elsewhere `cmd+/` works as usual (comment).
  * versions which have newer releases are highlighted (weak warning, quick fix: update). Inspection: `Maven > Newer dependency version available`.
    Versions of all poms are prefetched in the background when a project is opened. Cache TTL is 30 minutes.
- * a stable version is compared with stable releases only. Property references (`${...}`) and ranges are skipped.
+ * a stable version is compared with stable releases only. Ranges are skipped.
+ * a version given by a property reference (`<version>${foo.version}</version>`) is highlighted on the property definition
+   (`<foo.version>1.0</foo.version>`) in the same pom, the quick fix updates it there. A property shared by several artifacts
+   gets one warning listing them. Composite references (e.g. `${a}-${b}`) and properties of other poms (parent) are skipped.
  * wrong versions (e.g. ones deleted on jitpack but still in its metadata, byte-buddy `*-jdk5`) are never suggested when they are
    listed in an exclusion properties file: the bundled [`vavi-maven-exclusion.properties`](src/main/resources/META-INF/vavi-maven-exclusion.properties)
    and your own `~/.config/vavi-idea-plugin-maven/exclusion.properties` (or the system property `vavi.idea.plugin.maven.exclusion`), merged.
