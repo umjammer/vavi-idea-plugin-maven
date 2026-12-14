@@ -46,6 +46,15 @@
 
 ## TODO
 
+- find dead jar then exclude
+  - https://github.com/parttimenerd/dead-code-agent
+  - https://github.com/ASSERT-KTH/depclean
+  - Maven Dependency Plugin (dependency:analyze)
+  - https://github.com/DanielLiu1123/jarinker
+  - ProGuard
+  - Maven Shade Plugin (minimizeJar)
+  - jdeps
+
 ---
 
 <sub>image designed by @umjammer, drawn by nano banana</sub>
