@@ -5,7 +5,7 @@
 
   <groupId>vavi</groupId>
   <artifactId>vavi-idea-plugin-maven</artifactId>
-  <version>0.0.5</version>
+  <version>0.0.6</version>
 
   <properties>
     <intellij.version>263.7307.200</intellij.version>
@@ -24,7 +24,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.6.0</version>
+        <version>3.6.1</version>
         <configuration>
           <argLine>
             -Djava.util.logging.config.file=${project.build.testOutputDirectory}/logging.properties
@@ -90,7 +90,7 @@
       <dependency>
         <groupId>io.netty</groupId>
         <artifactId>netty-bom</artifactId>
-        <version>4.2.21.Final</version>
+        <version>4.2.22.Final</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

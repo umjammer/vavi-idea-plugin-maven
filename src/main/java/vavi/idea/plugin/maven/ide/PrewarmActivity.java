@@ -56,7 +56,7 @@ public class PrewarmActivity implements ProjectActivity {
             for (var vf : FilenameIndex.getVirtualFilesByName("pom.xml", GlobalSearchScope.projectScope(project))) {
                 if (PsiManager.getInstance(project).findFile(vf) instanceof XmlFile x && PomUtil.isPom(x)) {
                     for (XmlTag t : PsiTreeUtil.findChildrenOfType(x, XmlTag.class)) {
-                        if (PomUtil.isVersionTag(t) && PomUtil.literalVersion(t) != null) {
+                        if (PomUtil.isVersionTag(t) && (PomUtil.literalVersion(t) != null || PomUtil.propertyName(t.getValue().getText()) != null)) {
                             Gav gav = PomUtil.gav(t);
                             if (gav != null) r.add(gav);
                         }
